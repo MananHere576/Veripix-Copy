@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi
+uvicorn
+python-multipart
+torch
+torchvision
+segmentation-models-pytorch
+pillow
+numpy
+opencv-python-headless
+exifread
