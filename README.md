@@ -1,3 +1,4 @@
+Team veripix: Manan Mishra, Md Ayaan, Kshitij Kumar Dubey, Gurusheesh Kaur.
 # 🔐 VeriPix – AI-Powered Image Forgery Detection System
 
 **VeriPix** is a hybrid multi-stream image forgery detection and localization system that combines **traditional forensic techniques** with **advanced deep learning models (CNN, ResNet, Vision Transformer)** to accurately detect and visualize tampered regions in images.
