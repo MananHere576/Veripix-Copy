@@ -68,7 +68,7 @@ Each image is converted into multiple representations:
 - Detects low-level inconsistencies  
 
 ### 🔹 ResNet
-- Deep residual learning  
+- Deep residual learning
 - Captures complex hierarchical patterns  
 
 ### 🔹 Vision Transformer (ViT)
