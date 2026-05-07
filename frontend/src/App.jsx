@@ -20,7 +20,7 @@ function App() {
 
     try {
       const response = await axios.post(
-        'https://veripix.onrender.com/analyze/',
+        'http://127.0.0.1:8000/analyze/',
         formData
       );
       setResult(response.data);
@@ -77,7 +77,7 @@ function App() {
                   src={
                     preview ||
                     (result.filename &&
-                      `https://veripix.onrender.com/files/${encodeURIComponent(result.filename)}`)
+                      `http://127.0.0.1:8000/files/${encodeURIComponent(result.filename)}`)
                   }
                   className="w-full h-[400px] object-contain rounded-xl border border-emerald-500/20 bg-black"
                   alt="Original"
@@ -90,7 +90,7 @@ function App() {
                   <Activity size={14} /> Neural Forgery Map
                 </p>
                 <img
-                  src={`https://veripix.onrender.com/files/${result.heatmap_filename}`}
+                  src={`http://127.0.0.1:8000/files/${result.heatmap_filename}`}
                   className="w-full h-[400px] object-contain rounded-xl border border-orange-500/20 bg-black"
                   alt="Analysis"
                 />

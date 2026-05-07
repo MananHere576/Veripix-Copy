@@ -7,9 +7,6 @@ class HybridResNetViT(nn.Module):
     def __init__(self):
         super(HybridResNetViT, self).__init__()
         
-        # ---------------------------------------------------
-        # 1. THE RESNET STREAM (For spatial features & Heatmap)
-        # ---------------------------------------------------
         resnet = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
         self.resnet_features = nn.Sequential(*list(resnet.children())[:-2])
 
@@ -25,16 +22,10 @@ class HybridResNetViT(nn.Module):
             nn.Conv2d(128, 1, kernel_size=1) # Output is a 1-channel mask
         )
 
-        # ---------------------------------------------------
-        # 2. THE VISION TRANSFORMER (ViT) STREAM (For Global Context)
-        # ---------------------------------------------------
 
         self.vit = models.vit_b_16(weights=models.ViT_B_16_Weights.DEFAULT)
         self.vit.heads = nn.Identity() 
 
-        # ---------------------------------------------------
-        # 3. THE FUSION HEAD (Combining ResNet + ViT)
-        # ---------------------------------------------------
         self.resnet_pool = nn.AdaptiveAvgPool2d((1, 1))
         
         self.fusion_classifier = nn.Sequential(
